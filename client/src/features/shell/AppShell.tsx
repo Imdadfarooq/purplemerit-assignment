@@ -12,6 +12,8 @@ import {
   Images,
   Lightning,
   List,
+  PaintBrush,
+  PencilSimple,
   SignOut,
   Wallet,
   X,
@@ -82,7 +84,16 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         <p className={s.groupLabel} style={{ paddingLeft: 0 }}>
           YOUR WEBSITE
         </p>
-        <a className={s.sitePill} href={`/${user?.username ?? ''}`} onClick={(e) => e.preventDefault()} title="Your public website">
+        <a
+          className={s.sitePill}
+          href="/onboarding/website"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate?.();
+            navigate('/onboarding/website');
+          }}
+          title="Customize your website"
+        >
           <Avatar name={fullName} src={user?.avatarUrl} size={32} tone="dark" letters={2} fontSize={12} />
           <span className={s.siteUrl}>creators.app/{user?.username ?? 'you'}</span>
           <CaretDown size={16} color="#5F5F69" className={s.siteCaret} />
@@ -111,6 +122,27 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       <div className={s.accountWrap} ref={menuRef}>
         {menu && (
           <div className={s.accountMenu} role="menu">
+            <button
+              role="menuitem"
+              onClick={() => {
+                setMenu(false);
+                onNavigate?.();
+                navigate('/onboarding/profile');
+              }}
+            >
+              <PencilSimple size={16} /> Edit profile
+            </button>
+            <button
+              role="menuitem"
+              onClick={() => {
+                setMenu(false);
+                onNavigate?.();
+                navigate('/onboarding/website');
+              }}
+            >
+              <PaintBrush size={16} /> Customize website
+            </button>
+            <hr className={s.menuRule} />
             <button
               role="menuitem"
               onClick={async () => {

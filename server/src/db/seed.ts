@@ -10,6 +10,29 @@ export const DEMO = {
   phone: '+919876543210',
 };
 
+/** Second demo account that has not onboarded yet, so reviewers can walk 3f → 3g → dashboard. */
+export const ONBOARDING_DEMO = {
+  email: 'new.creator@example.com',
+  password: 'Creator@123',
+};
+
+function onboardingDemoUser(now: Date): User {
+  return {
+    id: randomUUID(),
+    email: ONBOARDING_DEMO.email,
+    phone: null,
+    passwordHash: bcrypt.hashSync(ONBOARDING_DEMO.password, 10),
+    firstName: '',
+    lastName: '',
+    username: null,
+    avatarUrl: null,
+    website: { color: 'purple', font: 'Geist' },
+    onboarding: { profileCompleted: false, websiteCompleted: false, bookingsSetUp: false },
+    timezone: 'Asia/Kolkata',
+    createdAt: now.toISOString(),
+  };
+}
+
 export function defaultAvailability(userId: string, timezone = 'Asia/Kolkata'): Availability {
   return {
     userId,
@@ -183,12 +206,14 @@ export function buildSeed(now = new Date()): DbShape {
     }),
   ];
 
+  const fresh = onboardingDemoUser(now);
+
   return {
-    users: [user],
+    users: [user, fresh],
     sessions: [],
     otps: [],
     resets: [],
-    availability: [defaultAvailability(userId)],
+    availability: [defaultAvailability(userId), defaultAvailability(fresh.id)],
     unavailable: [
       {
         id: randomUUID(),
@@ -204,5 +229,12 @@ export function buildSeed(now = new Date()): DbShape {
 }
 
 export function seedIfEmpty() {
-  if (store.isEmpty()) store.reset(buildSeed());
+  if (store.isEmpty()) return store.reset(buildSeed());
+  // Older data files predate the onboarding demo account; add it without touching anything else.
+  if (!store.db.users.some((u) => u.email === ONBOARDING_DEMO.email)) {
+    const fresh = onboardingDemoUser(new Date());
+    store.db.users.push(fresh);
+    store.db.availability.push(defaultAvailability(fresh.id));
+    store.persist();
+  }
 }

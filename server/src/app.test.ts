@@ -1,7 +1,7 @@
 import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from './app.js';
-import { buildSeed, DEMO } from './db/seed.js';
+import { buildSeed, DEMO, ONBOARDING_DEMO } from './db/seed.js';
 import { store } from './db/store.js';
 
 const app = createApp();
@@ -34,6 +34,12 @@ describe('auth', () => {
     expect(refreshed.status).toBe(200);
     // The old refresh token is revoked after rotation.
     expect((await request(app).post('/api/auth/refresh').set('Cookie', cookie)).status).toBe(401);
+  });
+
+  it('seeds an onboarding demo account that starts at profile completion', async () => {
+    const res = await request(app).post('/api/auth/login').send(ONBOARDING_DEMO);
+    expect(res.status).toBe(200);
+    expect(res.body.user.nextStep).toBe('profile');
   });
 
   it('returns the incorrect password message', async () => {

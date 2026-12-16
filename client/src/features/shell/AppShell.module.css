@@ -195,6 +195,11 @@
 .accountMenu button:hover {
   background: var(--surface-subtle);
 }
+.menuRule {
+  margin: 4px 2px;
+  border: 0;
+  border-top: 1px solid var(--border-default);
+}
 
 /* Mobile/tablet */
 .topbar,

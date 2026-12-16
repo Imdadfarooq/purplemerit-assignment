@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { pathForUser, useAuth } from '@/auth/AuthProvider';
 import { FieldError } from '@/components/ui/FieldError';
 import { TextField } from '@/components/ui/TextField';
+import { useToast } from '@/components/ui/Toast';
 import { UserGlyph } from '@/components/ui/icons';
 import { api, ApiError } from '@/lib/api';
 import { cx } from '@/lib/cx';
@@ -32,6 +33,9 @@ async function readImageSize(file: File) {
 export function ProfilePage() {
   const { user, setUser } = useAuth();
   const navigate = useNavigate();
+  const toast = useToast();
+  // Reached again from the account menu after onboarding: same screen, but it edits instead of onboarding.
+  const editing = Boolean(user?.onboarding.profileCompleted);
   const fileInput = useRef<HTMLInputElement>(null);
 
   const [firstName, setFirstName] = useState(user?.firstName ?? '');
@@ -135,6 +139,7 @@ export function ProfilePage() {
         body: { firstName, lastName, username: username.trim().toLowerCase(), avatarUrl },
       });
       setUser(res.user);
+      if (editing) toast({ message: 'Profile updated' });
       navigate(pathForUser(res.user), { replace: true });
     } catch (err) {
       if (err instanceof ApiError && err.code === 'USERNAME_TAKEN') {
@@ -154,7 +159,7 @@ export function ProfilePage() {
     <AuthBackdrop veil="heavy">
       <form className={s.card} onSubmit={onSubmit} noValidate aria-labelledby="profile-title">
         <h1 id="profile-title" className={s.title}>
-          Complete your profile
+          {editing ? 'Edit your profile' : 'Complete your profile'}
         </h1>
         <p className={s.subtitle}>This is how fans will see you.</p>
 
@@ -225,8 +230,13 @@ export function ProfilePage() {
         <p className={s.urlPreview}>creators.app/{username.trim() || 'username'}</p>
 
         <button type="submit" className={cx(s.continue, buttonClass)} aria-disabled={!fieldsFilled || undefined} disabled={submitting}>
-          {submitting ? <span className={s.btnSpinner} aria-label="Saving" /> : 'Continue'}
+          {submitting ? <span className={s.btnSpinner} aria-label="Saving" /> : editing ? 'Save changes' : 'Continue'}
         </button>
+        {editing && (
+          <button type="button" className={s.cancelEdit} onClick={() => navigate('/dashboard')}>
+            Cancel
+          </button>
+        )}
       </form>
 
       {cropState && (

@@ -30,6 +30,8 @@ export function WebsitePage() {
   const [color, setColor] = useState<User['website']['color']>(user?.website.color ?? 'purple');
   const [font, setFont] = useState<User['website']['font']>(user?.website.font ?? 'Geist');
   const [saving, setSaving] = useState<'build' | 'skip' | null>(null);
+  // Reached again from the sidebar / account menu after onboarding: save or go back, nothing to skip.
+  const editing = Boolean(user?.onboarding.websiteCompleted);
 
   // Scale the 800px browser mock down on narrow screens.
   const frame = useRef<HTMLDivElement>(null);
@@ -46,11 +48,12 @@ export function WebsitePage() {
   const family = FONTS.find((f) => f.id === font)!.family;
 
   async function finish(kind: 'build' | 'skip') {
+    if (editing && kind === 'skip') return navigate('/dashboard');
     setSaving(kind);
     try {
       const res = await api<{ user: User }>('/profile/website', { method: 'PUT', body: { color, font, completed: true } });
       setUser(res.user);
-      if (kind === 'build') toast({ message: 'Your website is ready — you can keep editing it anytime.' });
+      if (kind === 'build') toast({ message: editing ? 'Website updated' : 'Your website is ready — you can keep editing it anytime.' });
       navigate('/dashboard', { replace: true });
     } catch (err) {
       toast({ message: err instanceof ApiError ? err.message : 'Could not save.', tone: 'error' });
@@ -100,10 +103,10 @@ export function WebsitePage() {
           </div>
           <div className={s.actions}>
             <button type="button" className={s.build} onClick={() => finish('build')} disabled={Boolean(saving)}>
-              {saving === 'build' ? 'Saving…' : 'Complete Building the Website'}
+              {saving === 'build' ? 'Saving…' : editing ? 'Save changes' : 'Complete Building the Website'}
             </button>
             <button type="button" className={s.skip} onClick={() => finish('skip')} disabled={Boolean(saving)}>
-              {saving === 'skip' ? 'Saving…' : 'Skip to Dashboard'}
+              {saving === 'skip' ? 'Saving…' : editing ? 'Back to Dashboard' : 'Skip to Dashboard'}
             </button>
           </div>
         </div>

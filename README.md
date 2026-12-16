@@ -15,6 +15,7 @@ Demo account (seeded on first run):
 | --- | --- |
 | Email | `aanya@example.com` / `Creator@123` |
 | Mobile | `+91 98765 43210`. In development the OTP is shown in a toast and logged by the API |
+| Onboarding demo | `new.creator@example.com` / `Creator@123` — starts at **Complete your profile** (3f) → **Your website** (3g) → dashboard |
 
 Any other email or number takes you through **sign up**: create password or OTP → complete profile → your website → dashboard.
 
@@ -40,6 +41,7 @@ Other scripts: `npm test` (API tests), `npm run typecheck`, `npm run build`, `np
 | C51 / C51b “Any page” call notification | `CallNotifications` (mounted in the app shell) |
 
 The annotation on 3a is implemented: returning users skip profile/website and go straight to the dashboard (`user.nextStep` from the API).
+Because `aanya@example.com` has already onboarded, it never sees 3f/3g. Use the onboarding demo account above, or open them again any time from the app: **account menu → Edit profile / Customize website**, or click the *Your website* pill in the sidebar. Reopened this way, the screens save and return to the dashboard instead of onboarding.
 
 ## Architecture
 
