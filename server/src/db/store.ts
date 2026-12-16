@@ -60,10 +60,15 @@ class JsonStore {
     if (!this.file) return;
     if (this.timer) clearTimeout(this.timer);
     this.timer = null;
-    fs.mkdirSync(path.dirname(this.file), { recursive: true });
-    const tmp = `${this.file}.tmp`;
-    fs.writeFileSync(tmp, JSON.stringify(this.data, null, 2));
-    fs.renameSync(tmp, this.file);
+    try {
+      fs.mkdirSync(path.dirname(this.file), { recursive: true });
+      const tmp = `${this.file}.tmp`;
+      fs.writeFileSync(tmp, JSON.stringify(this.data, null, 2));
+      fs.renameSync(tmp, this.file);
+    } catch (err) {
+      // A failed write must not crash the process (e.g. read-only disk); data stays in memory.
+      logger.error({ err, file: this.file }, 'Could not write data file');
+    }
   }
 }
 

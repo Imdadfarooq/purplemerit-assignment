@@ -27,7 +27,6 @@ export function suggestUsernames(base: string, firstName = '', lastName = '', ex
 }
 
 const uploadDir = path.resolve(env.UPLOAD_DIR);
-fs.mkdirSync(uploadDir, { recursive: true });
 
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024, files: 1 } });
 
@@ -81,6 +80,7 @@ profileRouter.post(
     const ext = detectImage(file.buffer);
     if (!ext) throw badRequest('INVALID_FILE', 'Use a PNG or JPG image.');
     const name = `${randomUUID()}.${ext}`;
+    await fs.promises.mkdir(uploadDir, { recursive: true });
     await fs.promises.writeFile(path.join(uploadDir, name), file.buffer);
     res.status(201).json({ avatarUrl: `/uploads/${name}` });
   }),

@@ -1,6 +1,9 @@
 import 'dotenv/config';
 import { z } from 'zod';
 
+// On Vercel (and similar serverless hosts) only /tmp is writable.
+const writableRoot = process.env.VERCEL ? '/tmp' : '.';
+
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(4000),
@@ -9,8 +12,8 @@ const schema = z.object({
   JWT_REFRESH_SECRET: z.string().min(8).default('dev-refresh-secret-change-me'),
   ACCESS_TOKEN_TTL: z.string().default('15m'),
   REFRESH_TOKEN_TTL_DAYS: z.coerce.number().int().positive().default(30),
-  DATA_FILE: z.string().default('./data/db.json'),
-  UPLOAD_DIR: z.string().default('./uploads'),
+  DATA_FILE: z.string().default(`${writableRoot}/data/db.json`),
+  UPLOAD_DIR: z.string().default(`${writableRoot}/uploads`),
   EXPOSE_DEV_SECRETS: z
     .string()
     .optional()

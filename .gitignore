@@ -9,3 +9,5 @@ server/uploads/*
 coverage
 figma-assets.json
 _to_delete
+
+.vercel
