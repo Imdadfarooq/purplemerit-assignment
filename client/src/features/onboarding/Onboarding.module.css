@@ -1,0 +1,348 @@
+/* ---------- 3f Profile completion ---------- */
+.card {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 48px 40px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-default);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  font-family: var(--font-inter);
+}
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: normal;
+  color: var(--text-primary);
+  text-align: center;
+}
+.subtitle {
+  font-size: 14px;
+  line-height: normal;
+  color: var(--text-secondary);
+  text-align: center;
+}
+.avatarUpload {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+}
+.avatarCircle {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #d9d9d9;
+  display: grid;
+  place-items: center;
+  transition: filter 0.15s;
+}
+.avatarUpload:hover .avatarCircle {
+  filter: brightness(0.96);
+}
+.avatarError .avatarCircle {
+  box-shadow: inset 0 0 0 2px var(--border-error);
+}
+.plus {
+  position: absolute;
+  left: calc(50% + 34px);
+  top: 68px;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--text-primary);
+  color: var(--text-inverse);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+}
+.photoBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  /* The design reserves a 90px box for an ~85px photo. */
+  margin-bottom: -5px;
+}
+.photo {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.replace {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.replace:hover {
+  color: var(--text-strong);
+}
+.nameRow {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+.compactField {
+  gap: 6px;
+}
+.usernameField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+.suggestions {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: #73737a;
+}
+.suggestion {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-chip);
+  font-family: var(--font-inter);
+  font-size: 12px;
+  line-height: normal;
+  color: var(--text-ink);
+}
+.suggestion:hover {
+  background: #e7e7ec;
+}
+.urlPreview {
+  font-size: 12px;
+  line-height: normal;
+  color: var(--text-tertiary);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.continue {
+  width: 100%;
+  height: 48px;
+  padding: 8px 24px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-inter);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s;
+}
+.continueIdle {
+  background: var(--action-disabled);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+.continueDark {
+  background: var(--action-primary);
+  color: #fff;
+}
+.continueBlocked {
+  background: #8a8a94;
+  color: #fff;
+}
+.continueReady {
+  background: var(--action-brand);
+  color: #fff;
+}
+.continueReady:hover {
+  background: #4a22eb;
+}
+.btnSpinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ---------- Crop photo card ---------- */
+.cropCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 32px;
+  border-radius: 20px !important;
+  box-shadow: var(--shadow-crop) !important;
+  font-family: var(--font-inter);
+}
+.cropTitle {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: normal;
+  color: var(--text-primary);
+}
+.cropSub {
+  max-width: 376px;
+  font-size: 13px;
+  line-height: normal;
+  color: var(--text-secondary);
+  text-align: center;
+}
+.cropFrame {
+  width: 100%;
+  max-width: 376px;
+}
+.cropBox {
+  position: relative;
+  width: 376px;
+  height: 376px;
+  transform-origin: top left;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-base);
+  cursor: grab;
+  touch-action: none;
+}
+.cropBox:active {
+  cursor: grabbing;
+}
+.cropImg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  user-select: none;
+  pointer-events: none;
+}
+.cropMask {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.cropFailed {
+  width: 376px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: var(--surface-base);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.cropFailedIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: var(--surface-raised);
+  display: grid;
+  place-items: center;
+}
+.zoomRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 20px;
+}
+.zoom {
+  --fill: 25%;
+  flex: 1;
+  appearance: none;
+  -webkit-appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #d9d9d9 var(--fill), #e5e5e5 var(--fill));
+  outline: none;
+}
+.zoom::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #d4d4d4;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+.zoom::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #d4d4d4;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+.zoom:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(24, 23, 29, 0.25);
+}
+.cropActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.cropCancel {
+  flex: 1;
+  padding: 14px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.cropCancel:hover {
+  color: var(--text-strong);
+}
+.cropSave {
+  flex: 1;
+  height: 48px;
+  padding: 8px 24px;
+  border-radius: var(--radius-sm);
+  background: var(--action-primary);
+  color: #fff;
+  font-weight: 500;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.cropSave:disabled {
+  opacity: 0.7;
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: 32px 20px;
+  }
+  .title {
+    font-size: 24px;
+  }
+  .cropCard {
+    padding: 24px 20px;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

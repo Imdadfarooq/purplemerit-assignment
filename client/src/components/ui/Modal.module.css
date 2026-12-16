@@ -1,0 +1,91 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+}
+.scrim {
+  position: fixed;
+  inset: 0;
+  animation: fade 0.18s ease-out;
+}
+.scrim_dark {
+  background: var(--scrim);
+}
+.scrim_light {
+  background: rgba(24, 23, 29, 0.22);
+}
+.scrim_white {
+  background: rgba(255, 255, 255, 0.17);
+}
+.dialog {
+  position: relative;
+  width: 100%;
+  margin: auto;
+  background: var(--surface-raised);
+  border-radius: 18px;
+  box-shadow: var(--shadow-modal);
+  animation: pop 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.panelRoot {
+  justify-content: flex-end;
+  align-items: stretch;
+  padding: 0;
+}
+.panel {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  background: var(--surface-raised);
+  border-radius: 16px 0 0 16px;
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.16);
+  animation: slide 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  overflow-y: auto;
+}
+
+@media (max-width: 640px) {
+  .root:not(.panelRoot) {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .dialog {
+    margin: 0;
+    max-width: none !important;
+    border-radius: 18px 18px 0 0;
+    max-height: 92dvh;
+    overflow-y: auto;
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: sheet 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .panel {
+    border-radius: 0;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+@keyframes slide {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+@keyframes sheet {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}

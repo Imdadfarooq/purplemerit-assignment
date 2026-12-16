@@ -1,0 +1,24 @@
+.error,
+.upload {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-inter);
+  font-size: 12px;
+  line-height: normal;
+  color: var(--error);
+}
+.error svg,
+.upload svg {
+  flex: none;
+}
+.upload {
+  color: var(--error-text);
+  align-items: flex-start;
+  justify-content: center;
+}
+@media (min-width: 601px) {
+  .error span {
+    white-space: nowrap;
+  }
+}

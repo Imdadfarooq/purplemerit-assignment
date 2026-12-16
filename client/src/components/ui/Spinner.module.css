@@ -1,0 +1,17 @@
+.spinner {
+  display: inline-block;
+  border-radius: 50%;
+  border: 2px solid var(--border-default);
+  border-top-color: var(--text-strong);
+  animation: spin 0.7s linear infinite;
+}
+.full {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

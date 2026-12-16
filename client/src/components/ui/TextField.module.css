@@ -1,0 +1,73 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.formLabel {
+  font-family: var(--font-inter);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: normal;
+  color: var(--text-secondary);
+  margin-bottom: -2px;
+}
+.authLabel {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text-primary);
+}
+.box {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 16px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.box:hover {
+  border-color: var(--border-strong);
+}
+.box:focus-within {
+  border-color: var(--text-strong);
+  box-shadow: var(--focus-ring);
+}
+.box.error {
+  border: 1.5px solid var(--error);
+  padding: 0 15.5px;
+}
+.box.error:focus-within {
+  box-shadow: 0 0 0 3px rgba(219, 51, 46, 0.12);
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text-primary);
+}
+.inter .input {
+  font-family: var(--font-inter);
+}
+.input::placeholder {
+  color: var(--text-tertiary);
+  opacity: 1;
+}
+.adornment {
+  display: inline-flex;
+  margin-left: 10px;
+}
+.eye {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 6px;
+}

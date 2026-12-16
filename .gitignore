@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+server/data/*.json
+server/uploads/*
+!server/uploads/.gitkeep
+*.log
+.DS_Store
+coverage
+figma-assets.json
+_to_delete

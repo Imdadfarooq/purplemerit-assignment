@@ -1,0 +1,101 @@
+.card {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 80;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--border-default);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  animation: drop 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.top {
+  display: flex;
+  gap: 12px;
+}
+.avatar {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: var(--surface-subtle);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--text-secondary);
+}
+.kickerLive {
+  color: var(--danger-strong);
+}
+.kickerLive i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--danger);
+}
+.text h2 {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.detail {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+.close {
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: -3px -4px 0 0;
+  border-radius: 6px;
+}
+.close:hover {
+  background: var(--surface-subtle);
+}
+.actions {
+  display: flex;
+  gap: 8px;
+}
+.actions button:last-child {
+  height: 33px;
+}
+@media (max-width: 1023px) {
+  .card {
+    top: 68px;
+    right: 16px;
+  }
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}

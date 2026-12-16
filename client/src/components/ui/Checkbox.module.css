@@ -1,0 +1,27 @@
+.box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: 5px;
+  background: var(--surface-raised);
+  border: 1.5px solid var(--border-strong);
+  transition: background-color 0.12s, border-color 0.12s;
+}
+.box:hover:not(:disabled) {
+  border-color: var(--text-muted);
+}
+.checked {
+  background: var(--action-primary);
+  border-color: var(--action-primary);
+}
+.checked:hover:not(:disabled) {
+  border-color: var(--action-primary);
+}
+.muted {
+  background: var(--surface-muted);
+  border: 1px solid var(--border-strong);
+}
+.box:disabled {
+  cursor: default;
+}

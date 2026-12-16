@@ -1,0 +1,75 @@
+.wrap {
+  position: relative;
+}
+.trigger {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 21px;
+  color: var(--text-primary);
+}
+.trigger:hover,
+.trigger[aria-expanded='true'] {
+  background: var(--surface-subtle);
+}
+.menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 30;
+  width: 200px;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border-default);
+  background: var(--border-error);
+  animation: pop 0.14s ease-out;
+}
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 35px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 500;
+  color: #fff;
+}
+.item:hover,
+.item:focus-visible {
+  background: rgba(0, 0, 0, 0.08);
+}
+.confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+}
+.confirm h2 {
+  font-size: 18px;
+  line-height: 23px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.confirm p {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--text-secondary);
+}
+.confirmActions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

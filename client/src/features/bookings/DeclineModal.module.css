@@ -1,0 +1,191 @@
+.modal {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.head > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.head h2 {
+  font-size: 19px;
+  line-height: 25px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.head p {
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--text-secondary);
+}
+.close {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-right: -6px;
+  border-radius: 8px;
+}
+.close:hover {
+  background: var(--surface-subtle);
+}
+.reason {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.reason legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  height: 33px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-default);
+  background: #fff;
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: background-color 0.12s, border-color 0.12s;
+}
+.chip:hover {
+  border-color: var(--border-strong);
+}
+.chipOn {
+  height: 31px;
+  border-color: var(--surface-dark);
+  background: var(--surface-dark);
+  color: #fff;
+}
+.chipOn:hover {
+  border-color: var(--surface-dark);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.label {
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.label span {
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+.help {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--text-secondary);
+}
+.textarea {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px 10px;
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  background: #fff;
+  transition: border-color 0.15s;
+}
+.textarea:focus-within {
+  border: 1.5px solid var(--surface-dark);
+  padding: 11.5px 13.5px 9.5px;
+}
+.textarea textarea {
+  min-height: 42px;
+  resize: vertical;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--text-strong);
+  background: transparent;
+}
+.textarea textarea::placeholder {
+  color: var(--action-disabled-text);
+}
+.counter {
+  align-self: flex-end;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--text-muted);
+}
+.sendLink {
+  display: flex;
+  gap: 10px;
+}
+.sendLink > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+}
+.sendTitle {
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--text-strong);
+}
+.sendSub {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+.what {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+}
+.what svg {
+  flex: none;
+}
+.what p {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--text-primary);
+}
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+@media (max-width: 640px) {
+  .modal {
+    padding: 22px 18px;
+  }
+  .footer button {
+    flex: 1;
+  }
+}
