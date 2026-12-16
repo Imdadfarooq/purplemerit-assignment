@@ -20,7 +20,11 @@ const schema = z.object({
     .transform((v) => (v === undefined ? undefined : v === 'true')),
 });
 
-const parsed = schema.safeParse(process.env);
+// Trim values: stray spaces/newlines pasted into hosting dashboards must not break startup.
+const trimmedEnv = Object.fromEntries(
+  Object.entries(process.env).map(([k, v]) => [k, typeof v === 'string' ? v.trim() : v]),
+);
+const parsed = schema.safeParse(trimmedEnv);
 if (!parsed.success) {
   // eslint-disable-next-line no-console
   console.error('Invalid environment configuration', parsed.error.flatten().fieldErrors);
