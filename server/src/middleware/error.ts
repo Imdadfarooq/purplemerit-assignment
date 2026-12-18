@@ -13,7 +13,7 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
     return res.status(err.status).json({ error: { code: err.code, message: err.message, details: err.details } });
   }
   if (err instanceof multer.MulterError) {
-    const message = err.code === 'LIMIT_FILE_SIZE' ? 'That file is too large. Max 5 MB.' : 'Upload failed.';
+    const message = err.code === 'LIMIT_FILE_SIZE' ? 'This file is too large. Please use a PNG or JPG under 5MB.' : 'Upload failed.';
     return res.status(400).json({ error: { code: 'UPLOAD_ERROR', message } });
   }
   logger.error({ err, path: req.path }, 'Unhandled error');

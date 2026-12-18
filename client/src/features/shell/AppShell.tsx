@@ -3,7 +3,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   BookOpen,
   Calendar,
-  CaretDown,
+  CaretRight,
   CaretUpDown,
   ChartBar,
   ChatCircleDots,
@@ -96,7 +96,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         >
           <Avatar name={fullName} src={user?.avatarUrl} size={32} tone="dark" letters={2} fontSize={12} />
           <span className={s.siteUrl}>creators.app/{user?.username ?? 'you'}</span>
-          <CaretDown size={16} color="#5F5F69" className={s.siteCaret} />
+          <CaretRight size={16} color="#5F5F69" className={s.siteCaret} />
         </a>
       </div>
 

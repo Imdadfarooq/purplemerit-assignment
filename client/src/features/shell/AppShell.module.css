@@ -76,8 +76,6 @@
   flex: 1;
 }
 .siteCaret {
-  align-self: flex-end;
-  margin-bottom: -8px;
   flex: none;
 }
 .nav {

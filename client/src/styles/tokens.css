@@ -1,7 +1,7 @@
 /* Design tokens — values taken 1:1 from the Figma variables/styles. */
 :root {
   /* Typography */
-  --font-sans: 'Geist Sans', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-inter: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-manrope: 'Manrope', var(--font-sans);
 

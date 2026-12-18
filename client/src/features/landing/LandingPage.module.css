@@ -17,10 +17,9 @@
   height: 24px;
   background: #bfbfbf;
 }
+/* Figma: Nav is space-between with Logo (110) · Nav Links (hug) · a fixed 466.67px right group,
+   which puts the links at x≈417 on the 1440 frame rather than dead centre. */
 .links {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
   display: flex;
   gap: 32px;
   background: #fff;
@@ -33,7 +32,9 @@
 .right {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 24px;
+  width: 466.67px;
 }
 .signIn {
   font-size: 14px;
@@ -105,6 +106,11 @@
   font-size: 14px;
 }
 
+@media (max-width: 1180px) {
+  .right {
+    width: auto;
+  }
+}
 @media (max-width: 900px) {
   .links {
     display: none;

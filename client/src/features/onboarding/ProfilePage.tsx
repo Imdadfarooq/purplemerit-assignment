@@ -94,7 +94,7 @@ export function ProfilePage() {
     e.target.value = '';
     if (!file) return;
     if (!['image/png', 'image/jpeg'].includes(file.type)) return setPhotoError('Use a PNG or JPG image.');
-    if (file.size > 5 * 1024 * 1024) return setPhotoError('That file is too large. Max 5 MB.');
+    if (file.size > 5 * 1024 * 1024) return setPhotoError('This file is too large. Please use a PNG or JPG under 5MB.');
     try {
       const { w, h } = await readImageSize(file);
       if (w < 300 || h < 300) return setPhotoError('Use an image at least 300 × 300px.');

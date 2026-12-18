@@ -15,7 +15,7 @@ const COLORS: { id: User['website']['color']; label: string; hex: string }[] = [
   { id: 'red', label: 'Red', hex: '#e9281f' },
 ];
 const FONTS: { id: User['website']['font']; family: string }[] = [
-  { id: 'Geist', family: "'Geist Sans', sans-serif" },
+  { id: 'Geist', family: "'Geist', sans-serif" },
   { id: 'Figtree', family: "'Figtree', sans-serif" },
   { id: 'DM Sans', family: "'DM Sans', sans-serif" },
   { id: 'Urbanist', family: "'Urbanist', sans-serif" },
